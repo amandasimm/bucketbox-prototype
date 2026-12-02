@@ -57,7 +57,7 @@ function KeysTip({ step, onNext }) {
       )}
       {step === 2 && (
         <>
-          <p className="declutter-tip-line">Move it to a bucket</p>
+          <p className="declutter-tip-line">Move it into a bucket</p>
           <p className="declutter-tip-text">Click a bucket or press its number to move the email there.</p>
         </>
       )}
@@ -67,7 +67,7 @@ function KeysTip({ step, onNext }) {
             <Keycap keyName="up" /> <span>Back</span>
             <Keycap keyName="down" /> <span>Next</span>
           </p>
-          <p className="declutter-tip-text">Move through your emails.</p>
+          <p className="declutter-tip-text">Flip through your emails.</p>
         </>
       )}
       <button type="button" className="text-button declutter-tip-button" onClick={onNext}>

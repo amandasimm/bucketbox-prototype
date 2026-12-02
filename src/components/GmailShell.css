@@ -364,6 +364,8 @@
   width: 40px;
   height: 40px;
 }
+/* Bucketbox settings (the first button): its sliders at weight 300, a lighter stroke (Amanda, 2026-12-01) */
+.page-history .icon-button:first-child .icon { font-variation-settings: 'wght' 300; }
 .page-history .icon-button[aria-disabled='true'] { color: var(--text-disabled); }
 .page-history-divider {
   width: 20px;

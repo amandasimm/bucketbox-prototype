@@ -72,7 +72,7 @@ export function BucketMenu({ bucket, onEdit, onDelete, onReorder, onRules, onTog
               }}
             >
               <Icon name="automation" size={20} />
-              Rules
+              Auto-sort rules {/* was "Rules"; matches the checklist (Amanda, 2026-12-01) */}
             </button>
           )}
           {/* Collapsed buckets (PRD F17): the only control, on the home page only */}

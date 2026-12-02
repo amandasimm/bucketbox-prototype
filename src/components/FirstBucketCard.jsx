@@ -47,7 +47,7 @@ function LabelList({ labels, onLabels, emails }) {
       </button>
       {labels.open && (
         <div id="label-import-list" className="label-import-list">
-          <p className="label-import-note">Buckets work like labels, but they stay on screen. Emails with these labels come along to their new buckets.</p>
+          <p className="label-import-note">Already use labels? Turn them into buckets, and their emails come along already sorted.</p>
           <label className="label-import-row is-all">
             <input
               ref={selectAllRef}

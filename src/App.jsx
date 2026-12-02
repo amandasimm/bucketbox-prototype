@@ -609,7 +609,8 @@ export default function App({ scenario = 'filled', startToast = null, onSwitchSc
         setSelectedIds(selectedIds.filter((x) => !moving.includes(x)))
       }
       const fromLabels = moving.length === 1 ? '1 email from your labels is in its bucket.' : `${moving.length} emails from your labels are in their buckets.`
-      if (welcome?.finished) showToast(`You're all set.${moving.length > 0 ? ` ${fromLabels}` : ''} You can change these anytime in Bucketbox settings.`)
+      // "Your buckets are ready", not "You're all set", since the checklist comes next (Amanda, 2026-12-01)
+      if (welcome?.finished) showToast(`Your buckets are ready.${moving.length > 0 ? ` ${fromLabels}` : ''} You can change these anytime in Bucketbox settings.`)
       else if (moving.length > 0) showToast(fromLabels)
       // The end of onboarding: the getting-started checklist, with Make a bucket already done
       if (welcome?.finished) setChecklist({ minimized: false, done: { bucket: true, rules: false, move: false, declutter: false }, announce: '' })

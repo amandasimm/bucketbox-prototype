@@ -8,18 +8,18 @@ import EmailRow from './EmailRow.jsx'
 import { newestFirst } from '../utils/dates.js'
 import { dayHeading, listFor, receivedIn, weekBounds, weekLabel } from '../utils/range.js'
 
-// State-aware empty messages (PRD F6; wording is a placeholder, PRD §12 #7). This Week has its
-// own (placeholders too, Claude, 2026-11-22).
+// State-aware empty messages (PRD F6). Wording pass (Amanda, 2026-12-01): "sorted", not "cleared",
+// to match the unsorted count and not sound like deleting.
 function emptyMessage(dayOffset, receivedThatDay, range) {
   if (range === 'all') return 'Nothing unsorted anywhere. Nice work.'
   if (range === 'week') {
-    if (weekBounds(dayOffset).end < 0) return 'You cleared this week. Nice work.'
+    if (weekBounds(dayOffset).end < 0) return 'You sorted everything from this week. Nice work.'
     if (receivedThatDay === 0) return 'Nothing yet this week, go enjoy your day.'
-    return "Way to go! This week's inbox is cleared right now."
+    return 'This week is all sorted so far. Nice work.'
   }
-  if (dayOffset < 0) return 'You cleared this day. Nice work.'
+  if (dayOffset < 0) return 'You sorted everything from this day. Nice work.'
   if (receivedThatDay === 0) return 'Nothing yet, go enjoy your day.'
-  return 'Way to go! Your daily inbox is cleared right now.'
+  return "You've sorted everything for today. Nice work."
 }
 
 // The confetti's pieces: where each one flies to (across, up) and its color, from the bucket palette

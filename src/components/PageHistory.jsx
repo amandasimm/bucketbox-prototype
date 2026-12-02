@@ -13,10 +13,11 @@ export default function PageHistory({ history, onOpenSettings }) {
   const redoLabel = history.canRedo ? `Redo: ${lowerFirst(history.redoLabel)}` : 'Nothing to redo'
   return (
     <div className="page-history" role="group" aria-label="Settings, undo and redo">
-      {/* Bucketbox's own settings. A wrench, because Gmail already uses the gear for its
-          settings and sliders for search options (BUILD-LOG, 2026-11-16) */}
+      {/* Bucketbox's own settings: vertical sliders (instant_mix; Amanda, 2026-12-01; was a wrench,
+          which looked odd at this stroke). Not the gear (Gmail's settings) or the horizontal
+          sliders (Gmail's search options). */}
       <IconButton label="Bucketbox settings" onClick={onOpenSettings} tooltipAlign="left">
-        <Icon name="build" />
+        <Icon name="instant_mix" />
       </IconButton>
       <span className="page-history-divider" aria-hidden="true" />
       <IconButton label={undoLabel} disabled={!history.canUndo} onClick={history.undo} tooltipAlign="left">

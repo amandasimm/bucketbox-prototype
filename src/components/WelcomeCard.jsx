@@ -154,7 +154,7 @@ export default function WelcomeCard({ settings, emails, onChange, onDone, onSkip
     },
     cutoff: {
       title: 'When do you usually stop checking email?',
-      hint: "Anything that arrives after this waits in the next day's Today list, so evening emails don't get missed.",
+      hint: "Today's emails that arrive after the cutoff will be shown in tomorrow's Today list, so evening emails don't get accidentally missed.", // Amanda, 2026-12-01
       body: (
         <>
           {/* The welcome card's fields sit right after their labels, without helper text */}
@@ -238,7 +238,7 @@ export default function WelcomeCard({ settings, emails, onChange, onDone, onSkip
       body: (
         <div className="welcome-choices is-three">
           {[
-            ['archive', 'Archive', 'Kept in All Mail', ['archive']],
+            ['archive', 'Archive', 'Hidden, not deleted', ['archive']], // Amanda, 2026-12-01
             ['delete', 'Delete', 'Moved to Trash', ['delete']],
             ['both', 'It depends', 'Show both buttons', ['archive', 'delete']],
           ].map(([value, label, hint, icons]) => (
@@ -264,7 +264,7 @@ export default function WelcomeCard({ settings, emails, onChange, onDone, onSkip
     },
     density: {
       title: 'How should emails be displayed?',
-      hint: 'Roomy shows fewer emails at once, with bigger text.',
+      hint: 'Roomy shows fewer emails, so the list feels calmer and easier to scan.', // Amanda, 2026-12-01
       body: (
         <DensityChoice name={`${ids}-density`} value={settings.density} onChange={(density) => onChange({ density })} legend="Density" hideLegend />
       ),

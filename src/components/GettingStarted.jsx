@@ -62,15 +62,15 @@ export default function GettingStarted({ checklist, composeWidth = 0 }) {
     {
       key: 'declutter',
       name: 'Organize your emails with Declutter', // works for any view (Amanda, 2026-11-27)
-      help: 'Go through your emails one at a time.',
+      help: 'Breeze through your emails, one card at a time.',
       where: 'The Declutter button is at the top of your email list.',
     },
     {
       key: 'rules',
       name: 'Add auto-sort rules to a bucket',
       optional: true,
-      help: 'New emails will go straight to a bucket.',
-      where: "Open a bucket's 3-dot menu and choose Rules.",
+      help: 'Write a rule and new emails will sort themselves.',
+      where: "Open a bucket's 3-dot menu and choose Auto-sort rules.",
     },
   ]
   const doneCount = tasks.filter((task) => done[task.key]).length
