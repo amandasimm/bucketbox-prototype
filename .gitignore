@@ -20,3 +20,6 @@ wireframe-*.png
 
 # v2 build brief (draft, Amanda only)
 brief.md
+
+# The full-size Gmail logo Amanda supplied (2026-12-02); the site uses the small copy in public/favicon.svg
+gmail favicon.png
