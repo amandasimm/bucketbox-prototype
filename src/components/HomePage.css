@@ -572,12 +572,9 @@ body.is-resizing-rows { cursor: row-resize; user-select: none; }
 /* One column of buckets: Today and the tiles share the page evenly. The 16px off is the
    buckets' padding, so the two cards come out the same width. */
 .home-page[data-bucket-cols='1'] { --today-share: calc(50% - 16px); }
-/* In a single column, Add a Bucket sits right below the last bucket */
-.home-page[data-bucket-cols='1'] .add-bucket-slot { height: auto; padding: 4px 0; }
 /* Too narrow for two 290px tiles next to Today: one column of buckets */
 @container (max-width: 1004px) {
   .home-page { --bucket-cols: 1 !important; --bucket-min: 280px; }
-  .home-page .add-bucket-slot { height: auto; padding: 4px 0; }
 }
 .bucket-slot { position: relative; }
 .bucket-tile {
@@ -693,12 +690,14 @@ body.is-resizing-rows { cursor: row-resize; user-select: none; }
   padding-inline: 4px 12px; /* top and bottom come from the row, so one-line rows match the Today list */
 }
 
-/* The space where the next bucket would go, with Add a Bucket centered in it */
+/* Add a Bucket, right below the last bucket in the column where the next one would go (Amanda,
+   2026-12-05: with resizable buckets, a bucket-tall space with the button centered in it looked
+   like it floated, and made the page scroll further than needed) */
 .add-bucket-slot {
   display: flex;
   align-items: center;
   justify-content: center;
-  height: var(--bucket-height);
+  padding: 4px 0;
 }
 .add-bucket-button {
   display: inline-flex;

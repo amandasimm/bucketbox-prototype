@@ -60,7 +60,7 @@
   --text-muted: var(--md-sys-color-on-surface-variant);
   --text-meta: var(--md-sys-color-on-surface-variant);      /* times and dates */
   --text-read: var(--md-sys-color-on-surface);              /* sender and subject of read emails: same dark as unread, just not bold (Gmail, 2026-11-24) */
-  --read-row-bg: #f2f6fc;      /* Gmail's fill for read rows; unread rows stay white (2026-11-24) */
+  --read-row-bg: #ecf1f9;      /* read rows (unread stay white): a touch deeper than Gmail's #f2f6fc, which nearly matched the page's #f6f8fc (Amanda, 2026-12-05) */
   --open-row-bg: var(--md-sys-color-surface-container-highest); /* the email open in the drawer or pane, darker than a read row */
   --unread-dot: var(--md-sys-color-primary);
   --selected-row-bg: var(--md-sys-color-primary-container);

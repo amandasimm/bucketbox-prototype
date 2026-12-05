@@ -614,6 +614,12 @@ Each stage: preview → Amanda approves → commit → log update.
 - Checked: /favicon.svg shows the M centered, and the build copies it to dist.
 - Approved by Amanda: 2026-12-04. Committed as "Favicon: Gmail's current logo" and pushed 2026-12-04.
 
+### 2026-12-05 — Add a Bucket placement and read-row shade
+- Done (Amanda): **Add a Bucket sits right below the last bucket** in the column where the next bucket would go, in a compact 44px row (was a bucket-tall space with the button centered in it, which floated once buckets could be resized and made the page scroll further than needed). One- and two-column layouts now share the rule.
+- Done (Amanda): **read rows are #ECF1F9** (was Gmail's #F2F6FC, nearly the page's #F6F8FC), on the home page, opened buckets and the plain Gmail view. Text on it: 14.5:1 main, 8.3:1 secondary, 5.3:1 previews.
+- Checked at 1440 with three buckets: Add a Bucket 16px under Receipts in the right column; the read row shows the new shade; the build works.
+- Approved by Amanda: 2026-12-05. Committed as "Add a Bucket under the last bucket; deeper read-row shade" and pushed 2026-12-05.
+
 ## Decisions
 - 2026-11-27: **Number keys for buckets in Declutter, as the next stage after 24e (Amanda).** A small Declutter-only version of PRD F11: 1–9 move the email to the bucket in that place in the pill list; each pill shows its number as a keycap; step 2 of the first-time tip mentions it; clicking a pill and Tab then Enter still work. Not the full F11 (no badges on tiles, no reassigning, no type-to-move). **SUPERSEDES** 2026-11-01's "Tab then Enter, no number keys" in Declutter. **SYNC TO PRD** (F11, F13)
 - 2026-11-27: **Bucket headers at 40% with the full-color outline (Amanda; option B of four).** Header color 40% (was 20%) everywhere a bucket's color fills a header or pill; no line under the tile header; the 1px full-color outline stays. Reason: color more prominent, like the onboarding card, while dark text stays readable on every color; the outline helps people tell buckets apart. **SYNC TO PRD** (F2 bucket colors)
