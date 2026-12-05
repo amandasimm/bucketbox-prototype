@@ -30,8 +30,12 @@ body.no-motion .rules-panel { animation: none; }
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 10px 12px 10px 20px;
-  background: var(--bucket-header);
+  box-sizing: border-box;
+  height: 44px; /* the bucket header's height (Amanda, 2026-12-05) */
+  padding: 0 6px 0 16px;
+  /* A lighter tint than the bucket header's 40% (25%), so the panel reads as the bucket's rules,
+     not the bucket itself (Amanda, 2026-12-05) */
+  background: color-mix(in srgb, var(--bucket-color) 25%, white);
   border-bottom: 1px solid var(--divider);
 }
 .rules-panel-title {

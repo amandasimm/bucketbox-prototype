@@ -590,9 +590,10 @@ export default function App({ scenario = 'filled', startToast = null, onSwitchSc
   const bucketActions = {
     // emoji is optional (null = show the color dot)
     // Returns the new bucket's id, so "Auto-sort rules" in the new-bucket form can open its rules
-    add({ name, color, emoji }) {
+    // column: the grid column it was added to (1 or 2), so it stays there (Amanda, 2026-12-05)
+    add({ name, color, emoji, column }) {
       const id = `bucket-${Date.now()}`
-      setBuckets([...buckets, { id, name, color, emoji }])
+      setBuckets([...buckets, { id, name, color, emoji, ...(column ? { column } : {}) }])
       return id
     },
     // The first-bucket card's Continue: every picked bucket at once (Amanda, 2026-11-25). A bucket
@@ -653,7 +654,9 @@ export default function App({ scenario = 'filled', startToast = null, onSwitchSc
       const from = buckets.findIndex((bucket) => bucket.id === id)
       const to = buckets.findIndex((bucket) => bucket.id === toId)
       if (from < 0 || to < 0 || from === to) return
-      const next = [...buckets]
+      // Reorganizing goes back to alternating columns by order (odd left, even right), so the
+      // new order decides each bucket's column again
+      const next = buckets.map(({ column, ...bucket }) => bucket)
       next.splice(to, 0, next.splice(from, 1)[0])
       setBuckets(next)
     },

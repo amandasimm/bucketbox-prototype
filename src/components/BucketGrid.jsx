@@ -406,7 +406,11 @@ export default function BucketGrid({ buckets, emails, bucketActions, onOpenBucke
     onReset: () => setHeights(({ [id]: _, ...rest }) => rest),
   })
 
-  // Collapse / Expand (PRD F17). Focus stays on the bucket's header afterwards.
+  // A bucket's column: the one it was added to, or else by order, odd left and even right
+  // (Amanda, 2026-11-22; starting buckets, and every bucket after Reorganize)
+  const columnOf = (bucket, index) => bucket.column ?? (index % 2) + 1
+
+    // Collapse / Expand (PRD F17). Focus stays on the bucket's header afterwards.
   function toggleCollapse(id) {
     bucketActions.toggleCollapse(id)
     setTimeout(() => document.querySelector(`#bucket-${id} .bucket-header-button`)?.focus(), 0)
@@ -425,6 +429,26 @@ export default function BucketGrid({ buckets, emails, bucketActions, onOpenBucke
       measure(slot)
       observer.observe(slot)
     })
+    return () => observer.disconnect()
+  })
+
+  // Which column is shorter (Amanda, 2026-12-05): Add a Bucket, and the bucket it adds, go there.
+  // Measured from the buckets' bottoms; a tie goes left. Re-measured as buckets change size.
+  const [shortColumn, setShortColumn] = useState(1)
+  useLayoutEffect(() => {
+    const grid = gridRef.current
+    if (!grid) return undefined
+    const check = () => {
+      const bottoms = [0, 0]
+      grid.querySelectorAll(':scope > .bucket-slot:not(.add-bucket-slot):not(.is-new-bucket)').forEach((slot) => {
+        const column = Number(slot.style.getPropertyValue('--col')) || 1
+        bottoms[column - 1] = Math.max(bottoms[column - 1], slot.getBoundingClientRect().bottom - grid.getBoundingClientRect().top)
+      })
+      setShortColumn(bottoms[1] < bottoms[0] ? 2 : 1)
+    }
+    check()
+    const observer = new ResizeObserver(check)
+    grid.querySelectorAll(':scope > .bucket-slot').forEach((slot) => observer.observe(slot))
     return () => observer.disconnect()
   })
 
@@ -516,7 +540,7 @@ export default function BucketGrid({ buckets, emails, bucketActions, onOpenBucke
             autoSort={autoSort}
             onSortBacklog={onRules ? () => onRules(bucket.id, null, null, { preview: true }) : undefined}
             onToggleCollapse={() => toggleCollapse(bucket.id)}
-            column={(index % 2) + 1}
+            column={columnOf(bucket, index)}
             onOpenBucket={onOpenBucket}
             covered={covered}
             height={heights[bucket.id]}
@@ -547,12 +571,12 @@ export default function BucketGrid({ buckets, emails, bucketActions, onOpenBucke
           </BucketTile>
         ))}
         {adding && (
-          <div className="bucket-slot" style={{ '--col': (buckets.length % 2) + 1 }}>
+          <div className="bucket-slot is-new-bucket" style={{ '--col': shortColumn }}>
             <BucketForm
               mode="add"
               otherNames={namesExcept(null)}
               onSave={(values) => {
-                bucketActions.add(values)
+                bucketActions.add({ ...values, column: shortColumn })
                 setAdding(false)
                 focusAddButton()
               }}
@@ -563,7 +587,7 @@ export default function BucketGrid({ buckets, emails, bucketActions, onOpenBucke
               onRules={
                 onRules
                   ? (values) => {
-                      const id = bucketActions.add(values)
+                      const id = bucketActions.add({ ...values, column: shortColumn })
                       setAdding(false)
                       onRules(id, null, 'grid')
                     }
@@ -572,10 +596,10 @@ export default function BucketGrid({ buckets, emails, bucketActions, onOpenBucke
             />
           </div>
         )}
-        {/* Sits where the next bucket would go, centered in that space. Hidden while the
-            new-bucket form is open, so there's only one way in at a time. */}
+        {/* Right below the shorter column's last bucket, where the next bucket will go. Hidden while
+            the new-bucket form is open, so there's only one way in at a time. */}
         {!adding && !(buckets.length === 0 && intro) && (
-          <div className="bucket-slot add-bucket-slot" style={{ '--col': (buckets.length % 2) + 1 }}>
+          <div className="bucket-slot add-bucket-slot" style={{ '--col': shortColumn }}>
             <button
               ref={addButtonRef}
               type="button"
