@@ -1700,6 +1700,9 @@ select.dialog-select {
 }
 .bucket-view-header .bucket-menu-wrap { position: static; }
 .bucket-view-header .bucket-menu { top: calc(100% - 4px); right: 48px; }
+/* Near the bottom of the page the bucket menu opens upward (2026-12-07) */
+.bucket-menu.opens-up,
+.bucket-view-header .bucket-menu.opens-up { top: auto; bottom: calc(100% + 2px); }
 .bucket-view-header .icon-button {
   width: 32px;
   height: 32px;

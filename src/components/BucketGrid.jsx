@@ -16,10 +16,30 @@ export function BucketMenu({ bucket, onEdit, onDelete, onReorder, onRules, onTog
   const [open, setOpen] = useState(false)
   const wrapRef = useRef(null)
   const menuRef = useRef(null)
+  const [opensUp, setOpensUp] = useState(false)
+
+  // Near the bottom of the page the menu opens upward, so it is never cut off
+  // (Amanda, 2026-12-07). It measures against the scrolling area it sits in, or the window.
+  useLayoutEffect(() => {
+    if (!open) {
+      setOpensUp(false)
+      return
+    }
+    const menu = menuRef.current
+    const button = wrapRef.current.querySelector('.icon-button')
+    let area = wrapRef.current.parentElement
+    while (area && area !== document.body && !/(auto|scroll|hidden)/.test(getComputedStyle(area).overflowY)) area = area.parentElement
+    const areaBox = area && area !== document.body ? area.getBoundingClientRect() : { top: 0, bottom: window.innerHeight }
+    const bottom = Math.min(areaBox.bottom, window.innerHeight)
+    const top = Math.max(areaBox.top, 0)
+    const buttonBox = button.getBoundingClientRect()
+    const needed = menu.offsetHeight + 8
+    setOpensUp(buttonBox.bottom + needed > bottom && buttonBox.top - needed >= top)
+  }, [open])
 
   useEffect(() => {
     if (!open) return
-    menuRef.current?.querySelector('button')?.focus()
+    menuRef.current?.querySelector('button')?.focus({ preventScroll: true }) // the page doesn't jump while the menu picks a side
     function onPointerDown(event) {
       if (!wrapRef.current.contains(event.target)) setOpen(false)
     }
@@ -47,7 +67,7 @@ export function BucketMenu({ bucket, onEdit, onDelete, onReorder, onRules, onTog
         <Icon name="more_vert" size={20} />
       </IconButton>
       {open && (
-        <div className="bucket-menu" role="menu" aria-label={`${bucket.name} bucket`} ref={menuRef}>
+        <div className={`bucket-menu${opensUp ? ' opens-up' : ''}`} role="menu" aria-label={`${bucket.name} bucket`} ref={menuRef}>
           <button
             type="button"
             role="menuitem"
